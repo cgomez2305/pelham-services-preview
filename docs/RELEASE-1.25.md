@@ -21,6 +21,24 @@ Cambios del documento `WEB_CONTENT_REVISIONS_10-28`. Se mantienen las URL, los t
 - El título de búsqueda «Pelham Services Gardena | Los Angeles Freight Facility». La gente busca «Los Angeles», así que se queda en el título de Google, pero no en la página.
 - Las keywords del corredor («Los Angeles to Florida», «LTL from Los Angeles to Miami»…). Es la ruta del servicio, no el nombre de la instalación.
 
+## Copia de los documentos firmados por correo (Applications 1.7.5)
+
+**Nuevo ajuste** en *Pelham Applications → Settings · email and retention*: «Send a copy of the signed documents (PDF) to». En producción se configura con `gabrielreveron@pelhamservices.com`. Si se deja vacío, no se envía.
+
+**Qué envía:** con cada solicitud o reclamación enviada (no las de prueba), un correo aparte «Pelham — signed documents PEL-… · Empresa» con:
+- un PDF por documento firmado, con el diseño de Pelham: Customer application, Credit application (si pidió crédito) y Transport terms; o Freight claim en las reclamaciones;
+- los archivos del cliente que hayan pasado el análisis de seguridad. Sin escáner configurado no se adjuntan; siguen en WordPress.
+
+**Cómo funciona:**
+- Los PDF se generan al enviar el correo y no se guardan en la cola.
+- Si la generación falla, el correo se reintenta como los demás.
+- Los PDF incluyen datos bancarios y fiscales completos; el correo lo advierte.
+
+**Probado:**
+- Solicitud con crédito: 3 PDF de 60–70 KB.
+- Reclamación: 1 PDF.
+- Correo real extraído y PDF revisados: datos, firma y registro de firma electrónica.
+
 ## Correos del registro al instante (Applications 1.7.4)
 
 **Antes:** los correos del registro y de las reclamaciones (enlace privado, aviso a ventas, acuse de recibo, corrección y cambio de estado) quedaban en cola y los enviaba la tarea programada. En el servidor corre cada 5 minutos, así que el enlace podía tardar hasta 5 minutos.

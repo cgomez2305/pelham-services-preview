@@ -115,6 +115,16 @@ function pa_image($data){
 function pa_lock($id){$key='pa_lock_'.$id;if(add_option($key,time()+40,'','no'))return true;$until=(int)get_option($key);if($until<time()){delete_option($key);return add_option($key,time()+40,'','no');}return false;}
 function pa_unlock($id){delete_option('pa_lock_'.$id);}
 function pa_rate($bucket,$limit=8){$key='pa_rate_'.pa_secret_hash($bucket);if(!pa_lock($key))return false;try{$n=(int)get_transient($key);if($n>=$limit)return false;set_transient($key,$n+1,15*MINUTE_IN_SECONDS);return true;}finally{pa_unlock($key);}}
+/** Internal mailbox that receives a copy of the signed documents as PDF attachments (empty = off). */
+function pa_documents_email(){$o=get_option('pa_settings',[]);return sanitize_email($o['documents_email']??'');}
+/** The signed documents of a submitted revision, plus the customer's attachments that passed the security scan. */
+function pa_documents_attachments($id,$revision){
+ $p=pa_get($id,'_pa_revision_'.$revision);if(!$p)return [];
+ $names=['customer'=>'Customer application','credit'=>'Credit application','terms'=>'Transport terms','claim'=>'Freight claim'];$out=[];
+ foreach(pa_document_keys($p) as $doc)$out[]=['name'=>pa_reference($id).' - '.($names[$doc]??ucfirst($doc)).'.pdf','bytes'=>pa_designed_pdf($id,$revision,$doc),'mime'=>'application/pdf'];
+ foreach($p['files']??[] as $slot=>$file)if(function_exists('pa_attachment_clean')&&pa_attachment_clean($file))$out[]=['name'=>pa_reference($id).' - '.ucfirst($slot).' - '.sanitize_file_name($file['name']),'bytes'=>base64_decode($file['base64']),'mime'=>$file['mime']];
+ return $out;
+}
 function pa_sales_email(){ $o=get_option('pa_settings',[]);$legacy=get_option('pelham_company',[]);return sanitize_email($o['sales_email']??($legacy['recipient']??get_option('admin_email'))); }
 /** Branded email for an applicant, in the language of the request. */
 function pa_mail_for($lang,$title,$intro,$rows=[],$button=null,$footnote='',$notice=''){
@@ -124,9 +134,9 @@ function pa_mail_for($lang,$title,$intro,$rows=[],$button=null,$footnote='',$not
 function pa_job_option($id,$key){return 'pa_mail_'.(int)$id.'_'.sanitize_key($key);}
 function pa_jobs($id){$out=[];foreach(get_post_meta($id,'_pa_job_keys',true)?:[] as $key){$value=get_option(pa_job_option($id,$key));if($value)$out[$key]=pa_decrypt($value);}return $out;}
 /** Queue an email; $mail is the branded version (Pelham Content's pelham_mail), $body the plain-text fallback. */
-function pa_queue($id,$key,$to,$subject,$body,$mail=null){
+function pa_queue($id,$key,$to,$subject,$body,$mail=null,$attach=null){
  if(get_post_meta($id,'_pa_test',true))return;
- $job=['to'=>$to,'subject'=>$subject,'body'=>$body,'mail'=>$mail,'attempts'=>0,'status'=>'pending','updated'=>gmdate('c')];
+ $job=['to'=>$to,'subject'=>$subject,'body'=>$body,'mail'=>$mail,'attach'=>$attach,'attempts'=>0,'status'=>'pending','updated'=>gmdate('c')];
  if(!add_option(pa_job_option($id,$key),pa_encrypt($job),'','no'))return;
  $keys=get_post_meta($id,'_pa_job_keys',true)?:[];$keys[]=$key;update_post_meta($id,'_pa_job_keys',$keys);
  wp_schedule_single_event(time()+1,'pa_send_mail',[$id,$key]);
@@ -137,7 +147,13 @@ function pa_queue($id,$key,$to,$subject,$body,$mail=null){
 add_action('pa_send_mail',function($id,$key){
  if(!get_post($id)||!pa_lock('mail_'.$id.'_'.$key))return;
  try{$raw=get_option(pa_job_option($id,$key));$job=$raw?pa_decrypt($raw):null;if(!$job||$job['status']==='accepted')return;
+  // Documents are generated when the email is sent, so the queue never stores the PDFs themselves.
+  $files=[];$attach=null;
+  try{if(!empty($job['attach']['revision']))$files=pa_documents_attachments($id,(int)$job['attach']['revision']);}catch(Throwable $e){$files=[];}
+  if($files){$attach=function($phpmailer)use($files){foreach($files as $f)$phpmailer->addStringAttachment($f['bytes'],$f['name'],'base64',$f['mime']);};add_action('phpmailer_init',$attach,20);}
   try{$sent=!empty($job['mail'])&&function_exists('pelham_mail')?pelham_mail($job['to'],$job['subject'],$job['mail']):wp_mail($job['to'],$job['subject'],$job['body']);}catch(Throwable $e){$sent=false;}
+  finally{if($attach)remove_action('phpmailer_init',$attach,20);}
+  if(!empty($job['attach'])&&!$files)$sent=false;
   $job['attempts']++;$job['status']=$sent?'accepted':($job['attempts']>=5?'failed':'pending');$job['updated']=gmdate('c');update_option(pa_job_option($id,$key),pa_encrypt($job),false);
   if($sent)wp_clear_scheduled_hook('pa_send_mail',[$id,$key]);
   if(!$sent&&$job['attempts']<5)wp_schedule_single_event(time()+min(3600,60*(2**$job['attempts'])),'pa_send_mail',[$id,$key]);
