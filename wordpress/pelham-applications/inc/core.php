@@ -130,12 +130,16 @@ function pa_queue($id,$key,$to,$subject,$body,$mail=null){
  if(!add_option(pa_job_option($id,$key),pa_encrypt($job),'','no'))return;
  $keys=get_post_meta($id,'_pa_job_keys',true)?:[];$keys[]=$key;update_post_meta($id,'_pa_job_keys',$keys);
  wp_schedule_single_event(time()+1,'pa_send_mail',[$id,$key]);
+ // Send now, in this request, so the customer is not waiting for the next cron run (up to 5 minutes on the server).
+ // The scheduled event stays as the retry: if this attempt fails, it runs again with backoff.
+ do_action('pa_send_mail',$id,$key);
 }
 add_action('pa_send_mail',function($id,$key){
  if(!get_post($id)||!pa_lock('mail_'.$id.'_'.$key))return;
  try{$raw=get_option(pa_job_option($id,$key));$job=$raw?pa_decrypt($raw):null;if(!$job||$job['status']==='accepted')return;
   try{$sent=!empty($job['mail'])&&function_exists('pelham_mail')?pelham_mail($job['to'],$job['subject'],$job['mail']):wp_mail($job['to'],$job['subject'],$job['body']);}catch(Throwable $e){$sent=false;}
   $job['attempts']++;$job['status']=$sent?'accepted':($job['attempts']>=5?'failed':'pending');$job['updated']=gmdate('c');update_option(pa_job_option($id,$key),pa_encrypt($job),false);
+  if($sent)wp_clear_scheduled_hook('pa_send_mail',[$id,$key]);
   if(!$sent&&$job['attempts']<5)wp_schedule_single_event(time()+min(3600,60*(2**$job['attempts'])),'pa_send_mail',[$id,$key]);
  }finally{pa_unlock('mail_'.$id.'_'.$key);}
 },10,2);

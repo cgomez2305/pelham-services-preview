@@ -21,6 +21,17 @@ Cambios del documento `WEB_CONTENT_REVISIONS_10-28`. Se mantienen las URL, los t
 - El título de búsqueda «Pelham Services Gardena | Los Angeles Freight Facility». La gente busca «Los Angeles», así que se queda en el título de Google, pero no en la página.
 - Las keywords del corredor («Los Angeles to Florida», «LTL from Los Angeles to Miami»…). Es la ruta del servicio, no el nombre de la instalación.
 
+## Correos del registro al instante (Applications 1.7.4)
+
+**Antes:** los correos del registro y de las reclamaciones (enlace privado, aviso a ventas, acuse de recibo, corrección y cambio de estado) quedaban en cola y los enviaba la tarea programada. En el servidor corre cada 5 minutos, así que el enlace podía tardar hasta 5 minutos.
+
+**Ahora:**
+- Se envían en la misma petición: la prueba local tardó medio segundo.
+- La cola queda como reintento. Si el envío falla, se repite con espera creciente (1, 2, 4… minutos, hasta 5 intentos).
+- Si el envío sale bien, se borra el reintento pendiente.
+
+**Probado:** envío inmediato, fallo simulado con reintento y recorrido completo (solicitud en inglés y reclamación en español).
+
 ## Limpieza de URLs antiguas en Google (contenido 1.21.14)
 
 La cobertura de Search Console del 19/11 mostraba indexadas páginas y entradas de la web anterior que duplican las nuevas, archivos de categorías y etiquetas sin contenido propio, y URLs numéricas antiguas.
