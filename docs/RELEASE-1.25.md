@@ -21,6 +21,26 @@ Cambios del documento `WEB_CONTENT_REVISIONS_10-28`. Se mantienen las URL, los t
 - El título de búsqueda «Pelham Services Gardena | Los Angeles Freight Facility». La gente busca «Los Angeles», así que se queda en el título de Google, pero no en la página.
 - Las keywords del corredor («Los Angeles to Florida», «LTL from Los Angeles to Miami»…). Es la ruta del servicio, no el nombre de la instalación.
 
+## Limpieza de URLs antiguas en Google (contenido 1.21.14)
+
+La cobertura de Search Console del 19/11 mostraba indexadas páginas y entradas de la web anterior que duplican las nuevas, archivos de categorías y etiquetas sin contenido propio, y URLs numéricas antiguas.
+
+| URL indexada | Qué era | Ahora |
+|---|---|---|
+| `/news/hello-world/` | Entrada original «How Pelham Services Elevates Logistics…» | 301 → `/news/how-pelham-elevates-logistics-in-ca-fl/` |
+| `/news/technology-transforms-last-mile-delivery-across-the-nation/` | Entrada original «Navigating Challenges…» | 301 → `/news/navigating-challenges-in-us-logistics/` |
+| `/news/rising-demand-for-sustainable-freight-solutions-in-the-u-s/` | Entrada original «The Future of Logistics…» | 301 → `/news/future-of-logistics-trends-pelham-is-embracing/` |
+| `/blog/` | Página «News» antigua, mostraba artículos en español | 301 → `/news/` |
+| `/contact-us/` | Página «Contact Us» antigua | 301 → `/contact/` |
+| `/team/` | Página «Team» antigua; el equipo está en About | 301 → `/about/` |
+| `/forms/` | Página «Register» antigua | 301 → `/register/` |
+| `/news/category/…`, `/news/tag/…` | Archivos sin contenido propio | 301 → `/news/` y noindex |
+| `?page_id=`, `?p=`, `?cat=` | URLs numéricas de la web anterior | 301 directo a la página nueva, sin pasar por la antigua |
+
+- **Redirecciones activas por defecto:** las redirecciones antiguas de `?page_id=` estaban desactivadas en producción (opción `pelham_legacy_redirects` sin definir). Ahora vienen activadas; se pueden apagar en *Pelham Company → SEO & migration*.
+- **Sitemap:** ya no incluye las categorías, las etiquetas ni las páginas y entradas que redirigen.
+- **Contenido:** no se borra ninguna página ni entrada, solo se redirigen.
+
 ## Enlace privado pegado en la misma pestaña (Applications 1.7.3)
 
 Si el cliente ya tenía abierta la página de registro o de reclamaciones y pegaba en esa misma pestaña el enlace del correo, no pasaba nada: solo cambia la parte después de «#» y el navegador no recarga la página. Ahora la página detecta el enlace y se recarga sola. Al pulsar el enlace desde el correo, que abre una pestaña nueva, ya funcionaba.
