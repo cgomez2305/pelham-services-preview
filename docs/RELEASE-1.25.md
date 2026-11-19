@@ -21,6 +21,19 @@ Cambios del documento `WEB_CONTENT_REVISIONS_10-28`. Se mantienen las URL, los t
 - El título de búsqueda «Pelham Services Gardena | Los Angeles Freight Facility». La gente busca «Los Angeles», así que se queda en el título de Google, pero no en la página.
 - Las keywords del corredor («Los Angeles to Florida», «LTL from Los Angeles to Miami»…). Es la ruta del servicio, no el nombre de la instalación.
 
+## Enlace privado pegado en la misma pestaña (Applications 1.7.3)
+
+Si el cliente ya tenía abierta la página de registro o de reclamaciones y pegaba en esa misma pestaña el enlace del correo, no pasaba nada: solo cambia la parte después de «#» y el navegador no recarga la página. Ahora la página detecta el enlace y se recarga sola. Al pulsar el enlace desde el correo, que abre una pestaña nueva, ya funcionaba.
+
+**Prueba completa en WordPress 6.8.3, en el navegador, sin modo de prueba**, con la solicitud de cuenta en inglés y la reclamación en español:
+
+1. «Start with your email» → mensaje «Check your email…» y correo con el enlace privado.
+2. El enlace abre el formulario. Usado por segunda vez, se rechaza (un solo uso).
+3. Se guarda el borrador. Al volver con el mismo navegador sigue abierto.
+4. Desde otro dispositivo, pidiendo un enlace nuevo, aparecen los datos guardados.
+5. Factura adjunta (en la reclamación), firmas y envío → estado «received».
+6. Llegan el aviso a ventas y el acuse al cliente, y se muestra la pantalla final en el idioma de la página.
+
 ## Correos más limpios y adaptados al móvil (contenido 1.21.13 / Applications 1.7.2)
 
 - **Botón:** el relleno va en la celda, no en el enlace. Ya no se deforma en Outlook, en Gmail ni con la traducción automática, y sin flecha.

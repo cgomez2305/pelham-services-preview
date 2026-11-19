@@ -857,6 +857,10 @@
 			e.returnValue = '';
 		}
 	});
+	// A private link pasted into a tab that already shows this page only changes the hash, which does not reload the page.
+	window.addEventListener('hashchange', () => {
+		if (new URLSearchParams(location.hash.slice(1)).get('application-token')) location.reload();
+	});
 	(async () => {
 		try {
 			const token = new URLSearchParams(location.hash.slice(1)).get('application-token');
