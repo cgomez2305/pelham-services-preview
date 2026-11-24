@@ -2,40 +2,26 @@
 /**
  * Local SEO 1.22 (auditoría de producción del 11/11/2026, docs/SEO-LOCAL-AUDIT-PLAN-2026-11.md).
  *
- * 1. 301 de URL heredadas que seguían publicadas y duplicaban páginas nuevas, y de
- *    /contact-information/, la web que enlaza el Perfil de Empresa de Google de Gardena (404).
- * 2. Esas URL salen del sitemap; los archivos de categoría y etiqueta pasan a noindex
- *    y sus sitemaps se retiran (eran listados finos de artículos antiguos).
- * 3. Las páginas de ubicación muestran los niveles LTL que aplican desde/hacia esa sede
+ * 1. 301 de /contact-information/ (la web que enlaza el Perfil de Empresa de Google de Gardena,
+ *    404 en Search Console desde el 13/11/2026) a la página de Gardena, conservando los UTM.
+ *    Las demás URL heredadas, las categorías y el sitemap ya los resuelve 1.21.14 (seo-migration.php).
+ * 2. Las páginas de ubicación muestran los niveles LTL que aplican desde/hacia esa sede
  *    y enlaces a los servicios, con los mismos plazos ya publicados en la oferta.
  */
 if(!defined('ABSPATH'))exit;
 
-/** Ruta antigua (sin barras) => ruta nueva. Solo URL comprobadas en producción. */
+/** Ruta antigua (sin barras) => ruta nueva. */
 function pelham_local_seo_redirects(){
- return [
-  'contact-information'=>'locations/gardena-ca',
-  'contact-us'=>'contact',
-  'team'=>'about',
-  'forms'=>'register',
-  'blog'=>'news',
-  'news/hello-world'=>'news/how-pelham-elevates-logistics-in-ca-fl',
-  'hello-world'=>'news/how-pelham-elevates-logistics-in-ca-fl',
-  'news/technology-transforms-last-mile-delivery-across-the-nation'=>'news/navigating-challenges-in-us-logistics',
-  'technology-transforms-last-mile-delivery-across-the-nation'=>'news/navigating-challenges-in-us-logistics',
-  'news/rising-demand-for-sustainable-freight-solutions-in-the-u-s'=>'news/future-of-logistics-trends-pelham-is-embracing',
-  'rising-demand-for-sustainable-freight-solutions-in-the-u-s'=>'news/future-of-logistics-trends-pelham-is-embracing',
- ];
+ return ['contact-information'=>'locations/gardena-ca'];
 }
 /** Destino de la ruta pedida, o '' si no hay redirección. */
 function pelham_local_seo_destination($request_path){
- $path=trim((string)$request_path,'/');
+ $path=trim(strtolower((string)$request_path),'/');
  $home=trim((string)wp_parse_url(home_url('/'),PHP_URL_PATH),'/');
  if($home!==''){if(!str_starts_with($path.'/',$home.'/'))return '';$path=trim(substr($path,strlen($home)),'/');}
  $map=pelham_local_seo_redirects();
  return isset($map[$path])?$map[$path]:'';
 }
-// Antes que WordPress resuelva la página antigua (que existe) y antes de las redirecciones 404 de 1.20.
 add_action('template_redirect',function(){
  if(is_admin()||!in_array($_SERVER['REQUEST_METHOD']??'GET',['GET','HEAD'],true)||isset($_GET['preview']))return;
  $dest=pelham_local_seo_destination(wp_parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH));
@@ -45,29 +31,6 @@ add_action('template_redirect',function(){
  $utm=array_filter($utm,fn($v)=>is_string($v)&&strlen($v)<=100);
  wp_safe_redirect(add_query_arg(array_map('rawurlencode',$utm),home_url('/'.$dest.'/')),301,'Pelham local SEO 1.22');exit;
 },0);
-
-/** IDs de las entradas y páginas heredadas que redirigen: fuera del sitemap. */
-function pelham_local_seo_redirected_ids(){
- $ids=[];
- foreach(array_keys(pelham_local_seo_redirects()) as $path){
-  $slug=basename($path);
-  foreach(get_posts(['post_type'=>['post','page'],'name'=>$slug,'post_status'=>'publish','numberposts'=>-1,'fields'=>'ids','pelham_all_languages'=>true]) as $id){
-   $permalink=trim((string)wp_parse_url(get_permalink($id),PHP_URL_PATH),'/');
-   if(pelham_local_seo_destination($permalink)!=='')$ids[]=(int)$id;
-  }
- }
- return array_values(array_unique($ids));
-}
-add_filter('wp_sitemaps_posts_query_args',function($args,$type){
- if(!in_array($type,['post','page'],true))return $args;
- $args['post__not_in']=array_values(array_unique(array_merge($args['post__not_in']??[],pelham_local_seo_redirected_ids())));
- return $args;
-},20,2);
-add_filter('wp_sitemaps_add_provider',fn($provider,$name)=>$name==='taxonomies'?false:$provider,20,2);
-add_filter('wp_robots',function($robots){
- if(is_category()||is_tag()){$robots['noindex']=true;$robots['follow']=true;unset($robots['index']);}
- return $robots;
-},100);
 
 /** Niveles LTL que aplican a una sede (los de la oferta publicada; no se inventan plazos). */
 function pelham_local_seo_terminal_levels($route){
@@ -98,3 +61,13 @@ add_filter('the_content',function($content){
  if(!is_singular('pelham_terminal')||!in_the_loop()||!is_main_query()||str_contains($content,'pelham-terminal-lane'))return $content;
  return $content.pelham_local_seo_terminal_section(get_post());
 },30);
+
+// /blog/ es la página de entradas (page_for_posts): url_to_postid() no la resuelve y seguía en el
+// sitemap aunque 1.21.14 la redirige a /news/. Se excluye cualquier página heredada que redirija.
+add_filter('wp_sitemaps_posts_query_args',function($args,$type){
+ if($type!=='page'||!function_exists('pelham_legacy_paths'))return $args;
+ $ids=[];
+ foreach(array_keys(pelham_legacy_paths()) as $path){$page=get_page_by_path(trim($path,'/'));if($page)$ids[]=$page->ID;}
+ if($ids)$args['post__not_in']=array_values(array_unique(array_merge($args['post__not_in']??[],$ids)));
+ return $args;
+},20,2);

@@ -1,35 +1,19 @@
 # SEO local: tema 1.27.0 / contenido 1.22.0
 
-Tema **1.27.0** · Pelham Content **1.22.0** · Pelham Applications **1.7.2** (sin cambios)
+Tema **1.27.0** · Pelham Content **1.22.0** (sobre 1.21.14) · Pelham Applications **1.7.5** (sin cambios)
 
 Aplica la parte del [plan de SEO local](SEO-LOCAL-AUDIT-PLAN-2026-11.md) que no depende del cliente. **No cambia ninguna URL activa, title ni H1** de las páginas del sitio nuevo.
 
 ## Cambios
 
-### 1. Redirecciones 301 (contenido, `inc/local-seo-1.22.php`)
+### 1. Redirección de la ficha de Gardena y sitemap (contenido, `inc/local-seo-1.22.php`)
 
-| URL antigua (todas con 200 en producción el 11/11/2026, salvo la primera) | Destino | Motivo |
-|---|---|---|
-| `/contact-information/` (404) | `/locations/gardena-ca/` | Es la web que enlaza el Perfil de Empresa de Google de Gardena. Se conservan los parámetros `utm_*`. |
-| `/contact-us/` | `/contact/` | Página antigua duplicada |
-| `/team/` | `/about/` | Página antigua («Meet Our Team») |
-| `/forms/` | `/register/` | Página antigua de descarga de PDF; el registro digital la sustituye |
-| `/blog/` | `/news/` | Índice de entradas sin canonical ni description, con artículos EN y ES mezclados |
-| `/news/hello-world/` y `/hello-world/` | `/news/how-pelham-elevates-logistics-in-ca-fl/` | Artículo antiguo con el mismo título que el reescrito |
-| `/news/technology-transforms-last-mile-delivery-across-the-nation/` (y sin `/news/`) | `/news/navigating-challenges-in-us-logistics/` | Ídem |
-| `/news/rising-demand-for-sustainable-freight-solutions-in-the-u-s/` (y sin `/news/`) | `/news/future-of-logistics-trends-pelham-is-embracing/` | Ídem |
+La 1.21.14 (otra sesión, 19/11/2026) ya redirige `/blog/`, `/team/`, `/forms/`, `/contact-us/` y los tres artículos antiguos, y envía las categorías a `/news/`. Esta versión solo añade lo que faltaba:
 
-- Funcionan aunque la página o entrada antigua siga publicada, y en cualquier dominio. No dependen de la casilla «legacy redirects».
-- Solo GET/HEAD; nunca en vistas previas.
-- Las rutas en español (`/es/blog/`…) no se tocan.
+- **`/contact-information/` → `/locations/gardena-ca/` (301).** Es la web que enlaza el Perfil de Empresa de Google de Gardena. Search Console la marca como 404 desde el 13/11/2026. Conserva los parámetros `utm_*` y funciona en cualquier dominio.
+- **`/blog/` fuera del sitemap.** Es la página de entradas: `url_to_postid()` no la resuelve, así que seguía en `wp-sitemap-posts-page-1.xml` aunque redirige. Ahora se excluye cualquier página de `pelham_legacy_paths()`.
 
-### 2. Sitemap y noindex (contenido)
-
-- Las entradas y páginas redirigidas salen de `wp-sitemap-posts-*.xml`.
-- Se retiran los sitemaps de categorías y etiquetas.
-- Los archivos de categoría y etiqueta pasan a `noindex, follow`: eran listados finos de artículos antiguos (por ejemplo, `/news/category/uncategorized/`).
-
-### 3. Sección de tránsito en las páginas de ubicación (contenido)
+### 2. Sección de tránsito en las páginas de ubicación (contenido)
 
 Las tres sedes, en inglés y en español, tienen ahora una sección después de los datos de la sede:
 - **Gardena:** «Shipping from Los Angeles to Florida», con los tres niveles.
@@ -40,7 +24,7 @@ Cada nivel enlaza a la cotización con el nivel preseleccionado. Además hay enl
 
 Traducciones nuevas en `tools/i18n/ui-es.json`, compiladas con `build_dict.py`. De paso se añaden «Request Expedited/Regular/Economy», que salían en inglés en la página de LTL en español.
 
-### 4. Schema (tema, `inc/seo.php`)
+### 3. Schema (tema, `inc/seo.php`)
 
 - **Organization:**
   - `name` «Pelham Services» (antes «Pelham»), con `legalName` «Pelham Services CA Corp» y `alternateName` «Pelham»;
@@ -53,17 +37,17 @@ Traducciones nuevas en `tools/i18n/ui-es.json`, compiladas con `build_dict.py`. 
   - La página en español describe **la misma entidad** (mismo `@id` que la inglesa) en lugar de crear una segunda.
 - No se usa `MovingCompany`: en schema.org es mudanzas de hogar, otro negocio.
 
-### 5. H1 doble en `/es/contacto/` (tema, `functions.php`)
+### 4. H1 doble en `/es/contacto/` (tema, `functions.php`)
 
 La página española se pintaba con la plantilla genérica, que añade un H1 encima del propio de la página. Ahora usa `page-contact.php`, igual que `/contact/`: un solo H1.
 
-## Pruebas (WordPress Playground local, EN y ES)
+## Pruebas (WordPress Playground local, EN y ES, sobre 1.21.14)
 
-- **Redirecciones:** las 11 rutas devuelven 301 al destino correcto. `/contact-information/?utm_source=google&utm_medium=organic&utm_campaign=gbp-gardena&x=1` conserva solo los UTM.
-- **Archivos:** `/news/category/…` lleva `noindex`. El sitemap no se pudo comprobar en local porque el plugin lo desactiva fuera de `pelhamservices.com` (comportamiento previsto); hay que revisarlo en producción.
+- **Redirección:** `/contact-information/?utm_source=google&utm_medium=organic&x=1` devuelve 301 a `/locations/gardena-ca/?utm_source=google&utm_medium=organic`. También funciona en mayúsculas.
+- **Sitemap** (forzado en local): sin `/blog/`, `/team/`, `/forms/` ni `/contact-us/`; sin taxonomías.
 - **H1:** uno solo en `/contact/`, `/es/contacto/`, las seis páginas de sede, la home y About.
 - **JSON-LD:** válido en 14 rutas. El `@id` de la sede es el mismo en EN y ES, y Orlando no muestra Expedited.
-- **Visual:** sin desbordes a 1366 y 390 px. Sin errores de JavaScript. Capturas revisadas.
+- **Visual:** sin desbordes a 1366 y 390 px. Sin errores de JavaScript.
 - **PHP:** `php -l` sin errores. El zip del plugin sigue sin archivos `.js`.
 
 ## Instalación
@@ -74,7 +58,6 @@ La página española se pintaba con la plantilla genérica, que añade un H1 enc
 4. Comprobar:
    - `https://pelhamservices.com/contact-information/` → 301 a Gardena;
    - `/wp-sitemap.xml` sin taxonomías;
-   - `/news/hello-world/` → 301;
    - una sede, con la Prueba de resultados enriquecidos de Google.
 5. Después, en el Perfil de Empresa de Gardena, cambiar el sitio web a `https://pelhamservices.com/locations/gardena-ca/?utm_source=google&utm_medium=organic&utm_campaign=gbp-gardena`.
 
