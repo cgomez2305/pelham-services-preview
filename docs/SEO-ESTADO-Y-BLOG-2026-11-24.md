@@ -14,12 +14,12 @@ Fuentes:
 |---|---|
 | URL antiguas duplicadas (`/blog/`, `/team/`, `/forms/`, `/contact-us/`, `hello-world`…) | Redirigen con 301 desde la 1.21.14 ✔ |
 | Categorías y etiquetas | Redirigen a `/news/` y salieron del sitemap ✔ |
-| Sitemap | 57 URL, todas 200, con canonical propia y hreflang. **Sigue incluyendo `/blog/`**, que redirige: corregido en 1.22.0 |
-| `/contact-information/` | **404**. Es la web de la ficha de Google de Gardena: corregido en 1.22.0 |
+| Sitemap | 57 URL, todas 200, con canonical propia y hreflang. **Sigue incluyendo `/blog/`**, que redirige: corregido en 1.22.x |
+| `/contact-information/` | **404**. Es la web de la ficha de Google de Gardena: corregido en 1.22.x |
 | `/es/contacto/` | **Dos H1**: corregido en tema 1.27.0 |
 | Velocidad | Lighthouse en escritorio: 93–95, LCP de unos 1 s y CLS 0. Respuesta del servidor de ~1,4 s (revisar la caché de Sucuri) |
 
-**Pendiente de subir:** `dist/pelham-content-1.22.0.zip` y `dist/pelham-modern-1.27.0.zip`, rehechos sobre la 1.21.14 ([notas](RELEASE-1.27-SEO-LOCAL.md)).
+**Pendiente de subir:** `dist/pelham-content-1.22.1.zip` y `dist/pelham-modern-1.27.0.zip`, rehechos sobre la 1.21.14 ([notas](RELEASE-1.27-SEO-LOCAL.md)).
 
 ### Visibilidad orgánica
 

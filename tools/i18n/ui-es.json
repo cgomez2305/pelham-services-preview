@@ -160,5 +160,15 @@
  "Miami is inside the Expedited area (Homestead to West Palm Beach).": "Miami está dentro de la zona Expedited (de Homestead a West Palm Beach).",
  "Freight from Los Angeles to Orlando": "Carga de Los Angeles a Orlando",
  "Shipments picked up in the Los Angeles area reach Orlando with these LTL options, counted in calendar days from pickup:": "Los envíos recogidos en el área de Los Angeles llegan a Orlando con estas opciones LTL, contadas en días calendario desde la recogida:",
- "Expedited is not available to Orlando: it covers South Florida only, from Homestead to West Palm Beach.": "Expedited no está disponible para Orlando: cubre solo el sur de Florida, de Homestead a West Palm Beach."
+ "Expedited is not available to Orlando: it covers South Florida only, from Homestead to West Palm Beach.": "Expedited no está disponible para Orlando: cubre solo el sur de Florida, de Homestead a West Palm Beach.",
+ "Don't know the cubic feet? Calculate them from your pallet size.": "¿No sabe los pies cúbicos? Calcúlelos con las medidas del pallet.",
+ "Number of pallets": "Número de pallets",
+ "Length (in)": "Largo (pulg.)",
+ "Width (in)": "Ancho (pulg.)",
+ "Height (in)": "Alto (pulg.)",
+ "A standard pallet is 48 × 40 in. Measure the height from the floor to the top of the load, pallet included.": "Un pallet estándar mide 48 × 40 pulg. Mida el alto desde el suelo hasta lo más alto de la carga, con el pallet incluido.",
+ "Enter the number of pallets and the three measurements.": "Escriba el número de pallets y las tres medidas.",
+ "{cuft} cubic feet": "{cuft} pies cúbicos",
+ "Density: {density} lb per cubic foot": "Densidad: {density} lb por pie cúbico",
+ "Use this volume": "Usar este volumen"
 }

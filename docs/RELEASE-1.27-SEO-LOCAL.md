@@ -1,6 +1,6 @@
-# SEO local: tema 1.27.0 / contenido 1.22.0
+# SEO local y calculadora de volumen: tema 1.27.0 / contenido 1.22.1
 
-Tema **1.27.0** · Pelham Content **1.22.0** (sobre 1.21.14) · Pelham Applications **1.7.5** (sin cambios)
+Tema **1.27.0** · Pelham Content **1.22.1** (sobre 1.21.14) · Pelham Applications **1.7.5** (sin cambios)
 
 Aplica la parte del [plan de SEO local](SEO-LOCAL-AUDIT-PLAN-2026-11.md) que no depende del cliente. **No cambia ninguna URL activa, title ni H1** de las páginas del sitio nuevo.
 
@@ -41,7 +41,23 @@ Traducciones nuevas en `tools/i18n/ui-es.json`, compiladas con `build_dict.py`. 
 
 La página española se pintaba con la plantilla genérica, que añade un H1 encima del propio de la página. Ahora usa `page-contact.php`, igual que `/contact/`: un solo H1.
 
-## Pruebas (WordPress Playground local, EN y ES, sobre 1.21.14)
+## Calculadora de pies cúbicos en la cotización LTL (contenido 1.22.1)
+
+Muchos expedidores no saben cuántos pies cúbicos ocupa su carga, y la cotización LTL los pide. Dentro de «Shipment details» (solo con LTL) hay ahora un desplegable: **«Don't know the cubic feet? Calculate them from your pallet size.»**
+
+- **Entrada:** número de pallets, largo, ancho y alto en pulgadas. Viene con 48 × 40, el pallet estándar.
+- **Resultado:** pies cúbicos = pallets × largo × ancho × alto ÷ 1.728, con un decimal. Si ya hay peso, muestra también la densidad en libras por pie cúbico, solo como información: **no estima clase de flete ni precio**.
+- **«Use this volume»:** rellena «Cubic feet» y, si está vacío, «Pieces» con el número de pallets.
+- Las casillas de la calculadora no tienen `name`: no se envían ni son obligatorias, y no bloquean el formulario.
+- Script en línea (`inc/quote-volume-1.22.php`), sin archivos `.js`. Estilos en `assets/offer.css` (versión `1.22.1`). Traducido al español.
+
+**Pruebas (Playground, EN y ES, eligiendo el servicio con las tarjetas como un usuario):**
+- 4 pallets de 48 × 40 × 50 pulg. y 1.800 lb dan «222.2 cubic feet · Density: 8.1 lb per cubic foot» (en español, «222.2 pies cúbicos · Densidad: 8.1 lb por pie cúbico»). El botón rellena 222.2 y 4 piezas.
+- Oculta con «Help me choose» y con FTL; visible con LTL.
+- El formulario completo se envía al servidor.
+- Sin desbordes a 390 px. Sin errores de JavaScript.
+
+## Pruebas de SEO local (WordPress Playground local, EN y ES, sobre 1.21.14)
 
 - **Redirección:** `/contact-information/?utm_source=google&utm_medium=organic&x=1` devuelve 301 a `/locations/gardena-ca/?utm_source=google&utm_medium=organic`. También funciona en mayúsculas.
 - **Sitemap** (forzado en local): sin `/blog/`, `/team/`, `/forms/` ni `/contact-us/`; sin taxonomías.
@@ -53,7 +69,7 @@ La página española se pintaba con la plantilla genérica, que añade un H1 enc
 ## Instalación
 
 1. **Copia de seguridad** reciente (cPanel o plugin).
-2. *Plugins → Subir*: `dist/pelham-content-1.22.0.zip` (reemplazar). *Apariencia → Temas → Subir*: `dist/pelham-modern-1.27.0.zip` (reemplazar).
+2. *Plugins → Subir*: `dist/pelham-content-1.22.1.zip` (reemplazar). *Apariencia → Temas → Subir*: `dist/pelham-modern-1.27.0.zip` (reemplazar).
 3. Vaciar la caché de Sucuri.
 4. Comprobar:
    - `https://pelhamservices.com/contact-information/` → 301 a Gardena;

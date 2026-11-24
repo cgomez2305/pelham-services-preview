@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pelham Content
  * Description: Editable services, terminals, company information, starter content and enquiry forms for Pelham Services.
- * Version: 1.22.0
+ * Version: 1.22.1
  * Requires at least: 6.6
  * Requires PHP: 8.0
  * License: GPL-2.0-or-later
@@ -166,6 +166,7 @@ add_shortcode('pelham_form',function($attrs){
  <?php // Shipment details for LTL (with cubic feet) and FTL (total weight); offer.js shows the set that matches the service. ?>
  <div class="quote-details" data-quote-details><p class="quote-details-title"><?php echo esc_html(pelham_t('Shipment details')); ?></p><div class="form-grid">
  <?php foreach(['pieces'=>['Pieces','number','min="1" step="1" inputmode="numeric"',''],'weight'=>['Weight (lb)','number','min="1" step="any" inputmode="decimal"',''],'cubic_feet'=>['Cubic feet','number','min="0.1" step="any" inputmode="decimal"','ltl'],'value'=>['Value (USD)','number','min="0" step="any" inputmode="decimal"','']] as $key=>[$label,$type,$attributes,$only]){ ?><label<?php if($only)echo ' data-ltl-only'; ?>><span<?php if($key==='weight')echo ' data-label-ltl="'.esc_attr(pelham_t('Weight (lb)')).'" data-label-ftl="'.esc_attr(pelham_t('Total weight (lb)')).'"'; ?>><?php echo esc_html(pelham_t($label)); ?></span> <span class="field-requirement"><span aria-hidden="true">*</span></span><input type="<?php echo esc_attr($type); ?>" name="<?php echo esc_attr($key); ?>" <?php echo $attributes; ?>></label><?php } ?>
+ <?php if(function_exists('pelham_quote_volume_helper'))echo pelham_quote_volume_helper(); ?>
  <?php // Commodity: the type of goods, by category, so the team knows how the freight looks and is packed. ?>
  <label class="quote-wide"><span><?php echo esc_html(pelham_t('Commodity (type of goods)')); ?></span> <span class="field-requirement"><span aria-hidden="true">*</span></span><select name="commodity" aria-describedby="commodity-help"><option value=""><?php echo esc_html(pelham_t('Choose the type of goods')); ?></option><?php foreach(pelham_commodities() as $value=>[$label,$note]){ ?><option value="<?php echo esc_attr($value); ?>"<?php if($note)echo ' data-note="'.esc_attr(pelham_t($note)).'"'; ?>><?php echo esc_html(pelham_t($label)); ?></option><?php } ?></select></label>
  <label class="quote-wide"><span><?php echo esc_html(pelham_t('Describe the goods')); ?></span> <span class="field-requirement" data-commodity-optional>(<?php echo esc_html(pelham_ui('form_optional','optional')); ?>)</span><input type="text" name="commodity_detail" maxlength="150" data-optional placeholder="<?php echo esc_attr(pelham_t('e.g. sneakers in cartons, 12 pairs per box')); ?>"></label>
@@ -312,3 +313,4 @@ require_once __DIR__.'/inc/revisions-1.20.php';
 require_once __DIR__.'/inc/revisions-1.21.php';
 require_once __DIR__.'/inc/permalinks-1.20.php';
 require_once __DIR__.'/inc/local-seo-1.22.php';
+require_once __DIR__.'/inc/quote-volume-1.22.php';
