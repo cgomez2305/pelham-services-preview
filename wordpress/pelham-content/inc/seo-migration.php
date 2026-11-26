@@ -26,7 +26,7 @@ add_action('template_redirect',function(){
  $path=wp_parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH);$dest=pelham_legacy_destination(wp_unslash($_GET),$path);
  if(!$dest&&(is_category()||is_tag()))$dest='/news/';
  if($dest){wp_safe_redirect(home_url($dest),301,'Pelham legacy URL migration');exit;}
-},1);
+},0); // Before the language redirect (i18n.php, priority 1): ?p=98 went through the old article slug first (1.22.3).
 // Thin category and tag archives stay out of the index and the sitemap; the blog index is /news/.
 add_filter('wp_robots',function($robots){if(is_category()||is_tag()){$robots['noindex']=true;unset($robots['index']);}return $robots;},99);
 add_filter('wp_sitemaps_add_provider',fn($provider,$name)=>$name==='taxonomies'?false:$provider,11,2);
