@@ -59,3 +59,26 @@ El on-page ya no es el cuello de botella después de esta versión. Los siguient
 3. **Entrar al administrador** una vez: se corrige `/services/` y aparece un aviso.
 4. Vaciar la caché de Sucuri.
 5. Opcional: en *Apariencia → Personalizar → Identidad del sitio*, quitar el logo antiguo (ya no se usa).
+
+## Verificación en producción (tema 1.27.1 · contenido 1.22.2)
+
+Rastreo de las 56 URL del sitemap, sin caché de Sucuri:
+
+| Comprobación | Resultado |
+|---|---|
+| HTTP | 56/56 con 200; ninguna URL del sitemap redirige (`/blog/` ya no aparece) |
+| Title | Todos con «Pelham Services», únicos y de 66 caracteres o menos (salvo la pregunta «¿Cuánto cuesta enviar un pallet de California a Florida?», sin sufijo a propósito) |
+| Meta description | Única en cada página, de 70 a 160 caracteres |
+| Canonical | Autorreferente en las 56 |
+| hreflang | `en-US`/`es-US` recíproco y con autorreferencia en las 56 |
+| H1 y jerarquía | Un H1 por página y sin saltos de nivel (incluidas `/services/` y `/es/contacto/`) |
+| `lang` | `en-US` en inglés y `es-US` en español |
+| Open Graph y Twitter | Completos; `og:site_name` «Pelham Services»; `og:image` 1600 × 1067 |
+| JSON-LD | Válido en todas. Organization «Pelham Services» con logo real y teléfono; LocalBusiness por sede con `hasMap`; Service; Article |
+| Imágenes | Todas con `alt` y medidas |
+| Enlaces internos | 102 destinos (páginas, imágenes y recursos): 0 errores y 0 redirecciones |
+| Contenido heredado | Ninguno. Las menciones de «GPS» son aclaraciones de que Pelham no ofrece GPS en vivo |
+| Ficha de Gardena | `/contact-information/?utm_…` → 301 a `/locations/gardena-ca/?utm_…` |
+| Visual | Logo real en la cabecera (escritorio y móvil); `/services/` con el contenido vigente |
+
+Nota: justo después de subir los zips, 4 páginas seguían mostrando un HTML anterior desde la caché. Al pedirlas de nuevo ya estaban actualizadas.
