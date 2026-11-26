@@ -1,11 +1,12 @@
-# Pelham Services · WordPress · tema 1.27.0 / contenido 1.22.1 / Applications 1.7.5
+# Pelham Services · WordPress · tema 1.27.1 / contenido 1.22.2 / Applications 1.7.5
 
 Sistema de diseño común para todas las páginas. Tema PHP/CSS/JavaScript y plugin de contenidos editables en `wordpress/`. No requiere React ni compilación en el hosting.
 
 - [Registro digital: Pelham Applications 1.7.5](dist/pelham-applications-1.7.5.zip) · **[Terms and Conditions leídos e inicialados (1.7)](docs/RELEASE-APPLICATIONS-1.7.md)** · **[Documentos con diseño profesional y reclamación sin bloqueos (1.6)](docs/RELEASE-APPLICATIONS-1.6.md)** · **[Firmas simplificadas y PDF antes de firmar (1.5)](docs/RELEASE-APPLICATIONS-1.5.md)** · **[Solicitud de cuenta única y enlace de prueba](docs/RELEASE-APPLICATIONS-1.3.md)** · [Vuelta desde 4 formularios separados (1.7.0)](docs/RELEASE-APPLICATIONS-1.4.md) · [Instalación y cobertura de los cuatro PDF](docs/RELEASE-APPLICATIONS-1.0.md)
 - [Refuerzo de seguridad y requisitos pendientes](docs/SECURITY-HARDENING-1.0.3.md)
-- [Tema 1.27.0](dist/pelham-modern-1.27.0.zip)
-- [Plugin de contenidos 1.22.1](dist/pelham-content-1.22.1.zip)
+- [Tema 1.27.1](dist/pelham-modern-1.27.1.zip)
+- [Plugin de contenidos 1.22.2](dist/pelham-content-1.22.2.zip)
+- **[Auditoría on-page: /services/ antigua, logo, marca en títulos 1.27.1 / 1.22.2](docs/SEO-AUDIT-ON-PAGE-2026-11.md)**
 - **[SEO local: ficha de Gardena, schema por sede y tránsito por ubicación y calculadora de pies cúbicos 1.27 / 1.22](docs/RELEASE-1.27-SEO-LOCAL.md)** · [Auditoría y plan de SEO local](docs/SEO-LOCAL-AUDIT-PLAN-2026-11.md)
 - **[Sitio de prueba en Hostinger y formularios para el cliente](docs/STAGING-PRUEBAS.md)**
 - **[Revisiones del cliente del 28/10: Home, cotización por ZIP, Gardena 1.25 / 1.21](docs/RELEASE-1.25.md)**

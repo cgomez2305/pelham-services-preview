@@ -157,7 +157,8 @@ add_filter('template_include',function($template){
  return $template;
 });
 add_filter('body_class',function($classes){if(!is_front_page()&&pelham_is_home())$classes[]='home';$classes[]='lang-'.pelham_lang();return $classes;});
-add_filter('language_attributes',function($output){return pelham_lang()==='es'?preg_replace('/lang="[^"]*"/','lang="es-US"',$output):$output;});
+// lang matches hreflang: es-US and en-US (WordPress printed a bare "en").
+add_filter('language_attributes',function($output){if(is_admin())return $output;return preg_replace('/lang="[^"]*"/','lang="'.(pelham_lang()==='es'?'es-US':'en-US').'"',$output);});
 
 /** Alternate URLs of the current page: ['en'=>url,'es'=>url] when both exist. */
 function pelham_alternates(){

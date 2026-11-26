@@ -13,6 +13,42 @@ add_filter('pre_get_document_title',function($title){
  $data=function_exists('pelham_keyword_data')?pelham_keyword_data($post):[];
  return $data['seo_title']??$title;
 },20);
+
+/**
+ * Brand in every search title: «… | Pelham Services» (1.27.1). Titles used «| Pelham», «| Pelham Services»
+ * or nothing. The keyword part is kept; only titles that would be too long get a shorter base that keeps
+ * their main keyword (docs/SEO-AUDIT-ON-PAGE-2026-11.md).
+ */
+function pelham_brand_name(){return 'Pelham Services';}
+function pelham_title_overrides(){
+ return [
+  'navigating-challenges-in-us-logistics'=>'Freight Delays on California–Florida Shipments',
+  'transloading-vs-cross-docking'=>'Cross-Docking vs. Transloading vs. Palletizing',
+  'container-transloading-documents-preparation'=>'Container Transloading Requirements',
+  'diferencia-entre-ltl-y-ftl'=>'Diferencia entre LTL y FTL: significado',
+  'cross-docking-transbordo-y-paletizado'=>'Cross-docking, transbordo y paletizado',
+  'preguntas-sobre-tecnologia-en-el-transporte-de-carga'=>'Tecnología en el transporte de carga',
+ ];
+}
+function pelham_brand_title($title,$slug=''){
+ $title=trim((string)$title);if($title==='')return $title;
+ $brand=pelham_brand_name();
+ $base=trim(preg_replace('/\s*[|–—-]\s*Pelham(?: Services)?\s*$/u','',$title));
+ $overrides=pelham_title_overrides();if($slug!==''&&isset($overrides[$slug]))$base=$overrides[$slug];
+ // Titles that already start with or contain the full brand (home, facilities, About, Contact) stay as they are.
+ if(str_contains($base,$brand))return $base;
+ $branded=$base.' | '.$brand;
+ // Up to ~66 characters the brand fits before Google truncates; longer questions keep their keyword alone.
+ return mb_strlen($branded)<=66?$branded:$base;
+}
+add_filter('pre_get_document_title',function($title){
+ if(!pelham_theme_seo_enabled()||$title==='')return $title;
+ $slug=is_singular()?(string)get_queried_object()->post_name:'';
+ return pelham_brand_title($title,$slug);
+},99);
+// WordPress's own titles (archives, 404, search) use the same separator and brand.
+add_filter('document_title_separator',fn()=>'|');
+add_filter('document_title_parts',function($parts){if(isset($parts['site']))$parts['site']=pelham_brand_name();if(isset($parts['tagline']))unset($parts['tagline']);return $parts;});
 function pelham_seo_text($text) {
  $text = preg_replace('/\[[^\]]*\]/', ' ', strip_shortcodes($text));
  return trim(preg_replace('/\s+/', ' ', wp_strip_all_tags($text)));
@@ -34,7 +70,7 @@ function pelham_seo_description($post) {
  // Imported shortcode-only or boilerplate excerpts need a useful public summary.
  if (isset($defaults[$post->post_name]) && (!$excerpt || str_contains($post->post_excerpt, '[pelham_') || pelham_is_home())) return $defaults[$post->post_name];
  $text = $excerpt ?: pelham_seo_text($post->post_content);
- return $text ? wp_html_excerpt($text, 160, '…') : 'Explore '.get_the_title($post).' at '.get_bloginfo('name').'.';
+ return $text ? wp_html_excerpt($text, 160, '…') : 'Explore '.get_the_title($post).' at '.pelham_brand_name().'.';
 }
 function pelham_postal_address($raw) {
  $lines = preg_split('/\r?\n/', trim($raw));
@@ -87,13 +123,13 @@ add_action('wp_head',function(){
  $url=remove_query_arg(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'],get_pagenum_link(max(1,(int)get_query_var('paged')),false));
  $title=wp_get_document_title();
  $archive=wp_strip_all_tags(get_the_archive_title());
- $description=pelham_lang()==='es'?'Artículos de '.$archive.' de '.get_bloginfo('name').': planificación de carga, transporte y noticias de la empresa.':'Browse '.$archive.' articles from '.get_bloginfo('name').': freight planning, transport and company updates.';
+ $description=pelham_lang()==='es'?'Artículos de '.$archive.' de '.pelham_brand_name().': planificación de carga, transporte y noticias de la empresa.':'Browse '.$archive.' articles from '.pelham_brand_name().': freight planning, transport and company updates.';
  if(get_query_var('paged')>1)$description.=' '.pelham_t('Page').' '.(int)get_query_var('paged').'.';
  echo '<link rel="canonical" href="'.esc_url($url).'">'."\n";
  echo '<meta name="description" content="'.esc_attr($description).'">'."\n";
  $logo_id=get_theme_mod('custom_logo');
  $image=($logo_id?wp_get_attachment_image_url($logo_id,'full'):false)?:get_template_directory_uri().'/assets/pelham-logo.png';
- foreach(['og:type'=>'website','og:title'=>$title,'og:description'=>$description,'og:url'=>$url,'og:site_name'=>get_bloginfo('name'),'og:locale'=>str_replace('-','_',pelham_locale_tag_safe()),'og:image'=>$image,'og:image:alt'=>get_bloginfo('name')] as $key=>$value)echo '<meta property="'.esc_attr($key).'" content="'.esc_attr($value).'">'."\n";
+ foreach(['og:type'=>'website','og:title'=>$title,'og:description'=>$description,'og:url'=>$url,'og:site_name'=>pelham_brand_name(),'og:locale'=>str_replace('-','_',pelham_locale_tag_safe()),'og:image'=>$image,'og:image:alt'=>pelham_brand_name()] as $key=>$value)echo '<meta property="'.esc_attr($key).'" content="'.esc_attr($value).'">'."\n";
  foreach(['twitter:card'=>'summary','twitter:title'=>$title,'twitter:description'=>$description,'twitter:image'=>$image] as $key=>$value)echo '<meta name="'.esc_attr($key).'" content="'.esc_attr($value).'">'."\n";
  echo '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@type'=>'CollectionPage','@id'=>$url.'#webpage','url'=>$url,'name'=>$title,'description'=>$description,'inLanguage'=>pelham_locale_tag_safe()],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>'."\n";
 },20);
@@ -111,9 +147,11 @@ add_action('wp_head',function(){
  // accept; pages without their own photo share the homepage fleet photo.
  if(empty($stock['url'])&&function_exists('pelham_photo_data'))$stock=pelham_photo_data('pelham-services');
  $image = get_the_post_thumbnail_url($post, 'large') ?: ($stock['url']??$logo);
- $image_alt = has_post_thumbnail($post) ? get_post_meta(get_post_thumbnail_id($post),'_wp_attachment_image_alt',true) : ($stock['alt']??get_bloginfo('name'));
+ $image_alt = has_post_thumbnail($post) ? get_post_meta(get_post_thumbnail_id($post),'_wp_attachment_image_alt',true) : ($stock['alt']??pelham_brand_name());
  echo '<meta name="description" content="'.esc_attr($description).'">'."\n";
- $meta = ['og:type'=>get_post_type($post)==='post'?'article':'website', 'og:title'=>$title, 'og:description'=>$description, 'og:url'=>$url, 'og:site_name'=>get_bloginfo('name'), 'og:locale'=>str_replace('-', '_', pelham_locale_tag_safe()), 'og:image'=>$image, 'og:image:alt'=>$image_alt];
+ $meta = ['og:type'=>get_post_type($post)==='post'?'article':'website', 'og:title'=>$title, 'og:description'=>$description, 'og:url'=>$url, 'og:site_name'=>pelham_brand_name(), 'og:locale'=>str_replace('-', '_', pelham_locale_tag_safe()), 'og:image'=>$image, 'og:image:alt'=>$image_alt];
+ // Size and type of the share image, so networks render the large card without fetching it first.
+ if(preg_match('/-(1600)\.webp$/',(string)$image)){$meta['og:image:width']='1600';$meta['og:image:height']='1067';$meta['og:image:type']='image/webp';}
  foreach ($meta as $property=>$value) echo '<meta property="'.esc_attr($property).'" content="'.esc_attr($value).'">'."\n";
  // The other language version of this page, for social previews.
  if (function_exists('pelham_alternates') && count(array_filter(pelham_alternates()))===2) echo '<meta property="og:locale:alternate" content="'.(pelham_lang()==='es'?'en_US':'es_US').'">'."\n";
