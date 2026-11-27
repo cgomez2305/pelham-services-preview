@@ -28,6 +28,8 @@ function pelham_title_overrides(){
   'diferencia-entre-ltl-y-ftl'=>'Diferencia entre LTL y FTL: significado',
   'cross-docking-transbordo-y-paletizado'=>'Cross-docking, transbordo y paletizado',
   'preguntas-sobre-tecnologia-en-el-transporte-de-carga'=>'Tecnología en el transporte de carga',
+  // Search Console 11–24/11/2026: the queries are «what is a fuel surcharge», «fsc meaning», «fuel surcharge definition».
+  'how-a-freight-fuel-surcharge-works'=>'What Is a Fuel Surcharge (FSC) in Trucking?',
  ];
 }
 function pelham_brand_title($title,$slug=''){
@@ -53,7 +55,20 @@ function pelham_seo_text($text) {
  $text = preg_replace('/\[[^\]]*\]/', ' ', strip_shortcodes($text));
  return trim(preg_replace('/\s+/', ' ', wp_strip_all_tags($text)));
 }
+/**
+ * Descriptions rewritten for click-through (1.27.2), from Search Console 11–24/11/2026: the pallet guide
+ * was at position 6.8 with 1 click in 48 impressions; the fuel guide answered a question nobody searches.
+ * They state what the page really offers. Every fact is already in the article.
+ */
+function pelham_description_overrides(){
+ return [
+  'pallet-shipping-cost-california-to-florida'=>'Pelham bills 1–7 pallet LTL on actual or dimensional weight, whichever is greater. See the formula, a 48×40×60 in example and 3-, 7- and 10-day options.',
+  'cuanto-cuesta-enviar-un-pallet-de-california-a-florida'=>'Pelham cobra el LTL de 1 a 7 pallets por peso real o volumétrico, el mayor. Vea la fórmula, un ejemplo de 48×40×60 pulg. y opciones de 3, 7 y 10 días.',
+  'how-a-freight-fuel-surcharge-works'=>'A fuel surcharge (FSC) adjusts a freight rate for diesel prices. See how carriers calculate it, as a percentage or per mile, and what to check in your quote.',
+ ];
+}
 function pelham_seo_description($post) {
+ $overrides=pelham_description_overrides();if(isset($overrides[$post->post_name]))return $overrides[$post->post_name];
  $custom = pelham_seo_text(get_post_meta($post->ID, 'pelham_seo_description', true));
  if ($custom) return $custom;
  $data = function_exists('pelham_keyword_data') ? pelham_keyword_data($post) : [];

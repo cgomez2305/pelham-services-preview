@@ -52,3 +52,15 @@ Las 125 páginas «rotas» **no son páginas de Pelham**. Son una vieja página 
 2. **Coste de un pallet** (posición 6,8, CTR 2 %): revisar el title y la description para mejorar el CTR. Es la consulta con más intención de compra que ya está en primera página.
 3. **FTL**: aparece por consultas de puerto y residuos que no encajan. Reforzar en la página el corredor LA → Florida y el tipo de carga real.
 4. No invertir en las búsquedas en español de fuera de EE. UU.: son impresiones sin valor comercial.
+
+## 4. Aplicado en tema 1.27.2 / contenido 1.22.4 (27/11/2026)
+
+| Página | Cambio | Motivo |
+|---|---|---|
+| `/news/pallet-shipping-cost-california-to-florida/` | Nueva description: «Pelham bills 1–7 pallet LTL on actual or dimensional weight, whichever is greater. See the formula, a 48×40×60 in example and 3-, 7- and 10-day options.» El title no cambia. | Posición 6,8 con 1 clic en 48 impresiones. La description anterior era genérica; la nueva dice lo que solo esta página ofrece frente a los comparadores (cómo cobra Pelham, con ejemplo). |
+| `/es/blog/cuanto-cuesta-enviar-un-pallet-de-california-a-florida/` | Misma idea en español (150 caracteres). | Posición 6,4 con 1 clic en 24 impresiones. |
+| `/news/how-a-freight-fuel-surcharge-works/` | Title «What Is a Fuel Surcharge (FSC) in Trucking? \| Pelham Services» (antes «Understanding fuel surcharges in a freight quote»), nueva description y un párrafo con la fórmula general por milla y un ejemplo marcado como tal. URL y H1 sin cambios. | 74+ impresiones de «what is a fuel surcharge», «fsc meaning» y «how to calculate fuel surcharge» en posiciones 20–90. Google responde a esa pregunta con la fórmula por milla, que el artículo nombraba sin explicar. No publica ningún porcentaje de Pelham. |
+
+No se tocó la página FTL: sus impresiones vienen de consultas que Pelham no atiende (puertos, residuos).
+
+Los cambios se aplican al mostrar la página (`pelham_title_overrides()` y `pelham_description_overrides()` en `inc/seo.php`, e `inc/fuel-formula-1.22.php`); la base de datos no cambia. Revisar en Search Console a las 3–4 semanas: CTR del artículo del pallet y posición de las consultas de fuel surcharge.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pelham Content
  * Description: Editable services, terminals, company information, starter content and enquiry forms for Pelham Services.
- * Version: 1.22.3
+ * Version: 1.22.4
  * Requires at least: 6.6
  * Requires PHP: 8.0
  * License: GPL-2.0-or-later
@@ -315,3 +315,4 @@ require_once __DIR__.'/inc/permalinks-1.20.php';
 require_once __DIR__.'/inc/local-seo-1.22.php';
 require_once __DIR__.'/inc/quote-volume-1.22.php';
 require_once __DIR__.'/inc/services-page-1.22.php';
+require_once __DIR__.'/inc/fuel-formula-1.22.php';
