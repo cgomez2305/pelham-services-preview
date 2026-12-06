@@ -41,3 +41,10 @@
 .cuft-helper-hint{margin:10px 0 0!important;font-size:13px;line-height:1.5;color:#4c5c53}.cuft-helper-result{margin:12px 0 0!important;font-size:16px;font-weight:600;color:#173d2c;font-variant-numeric:tabular-nums}
 .cuft-apply{margin-top:12px;min-height:44px;padding:0 18px;border:1px solid #007d42;border-radius:6px;background:#fff;color:#007d42;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.cuft-apply:hover:not(:disabled){background:#edf5ef}.cuft-apply:disabled{opacity:.45;cursor:not-allowed}.cuft-apply:focus-visible{outline:3px solid #52db96;outline-offset:2px}
 @media(max-width:680px){.cuft-helper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 1.22.5: facility block, service comparison and network table */
+.pelham-terminal-lead{margin:8px 0 0!important}.pelham-terminal-lane h3{margin-top:32px}.pelham-terminal-checklist li{margin:6px 0;line-height:1.6}
+.pelham-service-compare,.pelham-network-explained{margin:56px 0 8px}.pelham-service-compare h2,.pelham-network-explained h2{margin-bottom:12px}
+.pelham-reading-table th a,.pelham-reading-table td a{color:#007d42;text-decoration:underline;text-underline-offset:3px}
+.pelham-reading-table th,.pelham-reading-table td{padding:12px 14px;border-bottom:1px solid #d6e5db;text-align:left;vertical-align:top}
+.pelham-facility-links{margin:28px 0 0!important;padding-top:16px;border-top:1px solid #d6e5db;font-size:15px}
+@media(max-width:680px){.pelham-service-compare .pelham-reading-table table,.pelham-network-explained .pelham-reading-table table{table-layout:auto;min-width:560px}}
