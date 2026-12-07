@@ -7,6 +7,7 @@ Sistema de diseño común para todas las páginas. Tema PHP/CSS/JavaScript y plu
 - [Tema 1.27.2](dist/pelham-modern-1.27.2.zip)
 - [Plugin de contenidos 1.22.5](dist/pelham-content-1.22.5.zip)
 - **[Texto único por URL y enlazado interno 1.22.5](docs/SEO-UNIQUE-CONTENT-LINKS-2026-12.md)**
+- **[Plan de enlaces y citas (directorios, asociaciones y medios)](docs/BACKLINKS-PLAN-2026-12.md)** · [seguimiento CSV](docs/backlinks-2026-12/prospectos.csv)
 - **[Search Console y enlaces rotos (26/11)](docs/SEO-GSC-Y-BACKLINKS-2026-11.md)**
 - **[Auditoría on-page: /services/ antigua, logo, marca en títulos 1.27.1 / 1.22.2](docs/SEO-AUDIT-ON-PAGE-2026-11.md)**
 - **[SEO local: ficha de Gardena, schema por sede y tránsito por ubicación y calculadora de pies cúbicos 1.27 / 1.22](docs/RELEASE-1.27-SEO-LOCAL.md)** · [Auditoría y plan de SEO local](docs/SEO-LOCAL-AUDIT-PLAN-2026-11.md)
