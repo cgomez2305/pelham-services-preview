@@ -58,7 +58,7 @@ function pelham_uc_terminal($route){
    pelham_uc('Your receiving deadline, to choose between Expedited (3 days), Regular (7) and Economy (10).','Su fecha límite de recepción, para elegir entre Expedited (3 días), Regular (7) y Economy (10).'),
    pelham_uc('Receiving hours and any appointment: confirm them with the team; they are not published.','Horario de recepción y citas: confírmelos con el equipo; no están publicados.'),
   ];
-  $guides=['news/freight-delivery-to-forwarders-in-miami'=>pelham_uc('Freight delivery to forwarders in Miami from California','Entrega de carga a agentes de carga en Miami desde California'),'news/pallet-shipping-cost-california-to-florida'=>pelham_uc('How much does it cost to ship a pallet from California to Florida?','¿Cuánto cuesta enviar un pallet de California a Florida?'),'news/ltl-vs-ftl-california-florida-shipping'=>pelham_uc('LTL vs. FTL: which fits your shipment','Diferencia entre LTL y FTL: cuál le conviene')];
+  $guides=['news/california-to-florida-freight-transit-times'=>pelham_uc('California to Florida transit times','Tiempos de tránsito de California a Florida'),'news/freight-delivery-to-forwarders-in-miami'=>pelham_uc('Freight delivery to forwarders in Miami from California','Entrega de carga a agentes de carga en Miami desde California'),'news/pallet-shipping-cost-california-to-florida'=>pelham_uc('How much does it cost to ship a pallet from California to Florida?','¿Cuánto cuesta enviar un pallet de California a Florida?'),'news/ltl-vs-ftl-california-florida-shipping'=>pelham_uc('LTL vs. FTL: which fits your shipment','Diferencia entre LTL y FTL: cuál le conviene')];
  }elseif($route==='orlando-fl'){
   $title=pelham_uc('Freight from California to Orlando and Central Florida','Carga de California a Orlando y el centro de Florida');
   $intro=pelham_uc(
@@ -72,7 +72,7 @@ function pelham_uc_terminal($route){
    pelham_uc('For recurring replenishment, the usual volume and frequency, so the team can plan each departure.','Para reposición recurrente, el volumen y la frecuencia habituales, para que el equipo planifique cada salida.'),
    pelham_uc('Receiving hours and appointments: confirm them with the team; they are not published.','Horario de recepción y citas: confírmelos con el equipo; no están publicados.'),
   ];
-  $guides=['news/planning-recurring-california-florida-freight'=>pelham_uc('Planning recurring California–Florida freight','Envíos recurrentes de California a Florida'),'news/ltl-vs-ftl-california-florida-shipping'=>pelham_uc('LTL vs. FTL: which fits your shipment','Diferencia entre LTL y FTL: cuál le conviene'),'news/how-a-freight-fuel-surcharge-works'=>pelham_uc('What is a fuel surcharge in a freight quote?','Recargo por combustible en el flete, explicado')];
+  $guides=['news/california-to-florida-freight-transit-times'=>pelham_uc('California to Florida transit times','Tiempos de tránsito de California a Florida'),'news/planning-recurring-california-florida-freight'=>pelham_uc('Planning recurring California–Florida freight','Envíos recurrentes de California a Florida'),'news/ltl-vs-ftl-california-florida-shipping'=>pelham_uc('LTL vs. FTL: which fits your shipment','Diferencia entre LTL y FTL: cuál le conviene'),'news/how-a-freight-fuel-surcharge-works'=>pelham_uc('What is a fuel surcharge in a freight quote?','Recargo por combustible en el flete, explicado')];
  }else return '';
  $html='<section class="pelham-ltl-levels pelham-terminal-lane" aria-labelledby="terminal-lane-title"><div class="section-heading"><h2 id="terminal-lane-title">'.esc_html($title).'</h2><p>'.esc_html($intro).'</p></div>';
  $html.='<p class="pelham-terminal-lead">'.esc_html($lead).'</p>'.pelham_uc_levels($route);
@@ -86,7 +86,7 @@ function pelham_uc_terminal($route){
 /** Services hub: which service fits, with the guide behind each decision. */
 function pelham_uc_services_hub(){
  $rows=[
-  ['services/freight-consolidation',pelham_uc('Less Than Truckload (LTL)','Carga consolidada (LTL)'),pelham_uc('1 to 7 pallets sharing a trailer','De 1 a 7 pallets en un tráiler compartido'),pelham_uc('Expedited 3, Regular 7 or Economy 10 calendar days from pickup (estimates)','Expedited 3, Regular 7 o Economy 10 días calendario desde la recogida (estimados)'),'news/pallet-shipping-cost-california-to-florida',pelham_uc('Pallet shipping cost','Costo de enviar un pallet')],
+  ['services/freight-consolidation',pelham_uc('Less Than Truckload (LTL)','Carga consolidada (LTL)'),pelham_uc('1 to 7 pallets sharing a trailer','De 1 a 7 pallets en un tráiler compartido'),pelham_uc('Expedited 3, Regular 7 or Economy 10 calendar days from pickup (estimates)','Expedited 3, Regular 7 o Economy 10 días calendario desde la recogida (estimados)'),'news/california-to-florida-freight-transit-times',pelham_uc('Transit times by city','Plazos por ciudad')],
   ['services/dedicated-transport',pelham_uc('Full Truckload (FTL)','Camión completo (FTL)'),pelham_uc('8 or more pallets, or freight that needs a trailer to itself','8 pallets o más, o carga que necesita un tráiler exclusivo'),pelham_uc('Quoted for each load; LTL transit times do not apply','Se cotiza por carga; no aplican los plazos LTL'),'news/ltl-vs-ftl-california-florida-shipping',pelham_uc('LTL vs. FTL','LTL frente a FTL')],
   ['services/transloading',pelham_uc('Cross-Docking & Palletizing','Cross-docking y paletizado'),pelham_uc('Freight that must change trailer or be put on pallets before moving','Carga que debe cambiar de tráiler o paletizarse antes de viajar'),pelham_uc('Scope confirmed for each operation','Alcance confirmado en cada operación'),'news/transloading-vs-cross-docking',pelham_uc('Which handling you need','Qué manejo necesita')],
  ];
@@ -118,16 +118,27 @@ function pelham_uc_locations_hub(){
 /** Guides and the LTL page: a link to the facility they talk about. */
 function pelham_uc_facility_links($route){
  $g=pelham_uc_a('locations/gardena-ca','Pelham Services Gardena');$m=pelham_uc_a('locations/miami-fl','Pelham Services Miami');$o=pelham_uc_a('locations/orlando-fl','Pelham Services Orlando');
+ // 1.22.6: descriptive anchors toward the commercial pages (FTL and cross-docking received few contextual links) and the transit guide.
+ $ftl=pelham_uc_a('services/dedicated-transport',pelham_uc('full truckload shipping from California to Florida','transporte de camión completo de California a Florida'));
+ $xd=pelham_uc_a('services/transloading',pelham_uc('cross-docking and palletizing services','servicios de cross-docking y paletizado'));
+ $ltl=pelham_uc_a('services/freight-consolidation',pelham_uc('LTL shipping from Los Angeles to Florida','carga consolidada (LTL) de Los Angeles a Florida'));
+ $tt=pelham_uc_a('news/california-to-florida-freight-transit-times',pelham_uc('California to Florida transit times','tiempos de tránsito de California a Florida'));
+ $sep=' · ';
  $map=[
-  'freight-delivery-to-forwarders-in-miami'=>pelham_uc('Our South Florida facility: ','Nuestra instalación en el sur de Florida: ').$m.'.',
-  'pallet-shipping-cost-california-to-florida'=>pelham_uc('Facilities on this route: ','Instalaciones en esta ruta: ').$g.' · '.$m.' · '.$o.'.',
-  'what-to-include-in-a-freight-quote'=>pelham_uc('Shipping from Los Angeles? See ','¿Envía desde Los Angeles? Vea ').$g.'.',
-  'container-transloading-documents-preparation'=>pelham_uc('Our California facility: ','Nuestra instalación en California: ').$g.'.',
-  'planning-recurring-california-florida-freight'=>pelham_uc('Facilities on this route: ','Instalaciones en esta ruta: ').$g.' · '.$m.' · '.$o.'.',
-  'ltl-vs-ftl-california-florida-shipping'=>pelham_uc('Compare all ','Compare todos los ').pelham_uc_a('services',pelham_uc('freight services','servicios de carga')).'.',
-  'transloading-vs-cross-docking'=>pelham_uc('Compare all ','Compare todos los ').pelham_uc_a('services',pelham_uc('freight services','servicios de carga')).'.',
-  'how-pelham-elevates-logistics-in-ca-fl'=>pelham_uc('Who we are: ','Quiénes somos: ').pelham_uc_a('about',pelham_uc('about Pelham Services','acerca de Pelham Services')).' · '.pelham_uc_a('locations',pelham_uc('our facilities','nuestras instalaciones')).'.',
-  'freight-consolidation'=>pelham_uc('LTL facilities: ','Instalaciones LTL: ').$g.pelham_uc(' (origin) · ',' (origen) · ').$m.pelham_uc(' (all three levels) · ',' (los tres niveles) · ').$o.pelham_uc(' (Regular and Economy).',' (Regular y Economy).'),
+  'freight-delivery-to-forwarders-in-miami'=>pelham_uc('Our South Florida facility: ','Nuestra instalación en el sur de Florida: ').$m.$sep.pelham_uc('How long it takes: ','Cuánto tarda: ').$tt.'.',
+  'pallet-shipping-cost-california-to-florida'=>pelham_uc('Facilities on this route: ','Instalaciones en esta ruta: ').$g.$sep.$m.$sep.$o.'. '.pelham_uc('How long it takes: ','Cuánto tarda: ').$tt.pelham_uc('. Moving 8 or more pallets? See ','. ¿Mueve 8 pallets o más? Vea ').$ftl.'.',
+  'what-to-include-in-a-freight-quote'=>pelham_uc('Shipping from Los Angeles? See ','¿Envía desde Los Angeles? Vea ').$g.'. '.pelham_uc('Services to quote: ','Servicios para cotizar: ').$ltl.$sep.$ftl.$sep.$xd.'.',
+  'container-transloading-documents-preparation'=>pelham_uc('Our California facility: ','Nuestra instalación en California: ').$g.'. '.pelham_uc('Service: ','Servicio: ').$xd.'.',
+  'planning-recurring-california-florida-freight'=>pelham_uc('Facilities on this route: ','Instalaciones en esta ruta: ').$g.$sep.$m.$sep.$o.'. '.pelham_uc('For regular large volumes: ','Para volúmenes grandes y regulares: ').$ftl.'.',
+  'ltl-vs-ftl-california-florida-shipping'=>pelham_uc('Compare the services: ','Compare los servicios: ').$ltl.$sep.$ftl.'. '.pelham_uc('How long each takes: ','Cuánto tarda cada uno: ').$tt.'.',
+  'transloading-vs-cross-docking'=>pelham_uc('Request the service: ','Solicite el servicio: ').$xd.$sep.pelham_uc_a('services',pelham_uc('all freight services','todos los servicios de carga')).'.',
+  'how-a-freight-fuel-surcharge-works'=>pelham_uc('Compare quotes for ','Compare cotizaciones de ').$ltl.pelham_uc(' or ',' o ').$ftl.'.',
+  'navigating-challenges-in-us-logistics'=>pelham_uc('Plan around realistic estimates: ','Planifique con plazos realistas: ').$tt.'.',
+  'how-pelham-elevates-logistics-in-ca-fl'=>pelham_uc('Who we are: ','Quiénes somos: ').pelham_uc_a('about',pelham_uc('about Pelham Services','acerca de Pelham Services')).$sep.pelham_uc_a('locations',pelham_uc('our facilities','nuestras instalaciones')).$sep.$tt.'.',
+  'california-to-florida-freight-transit-times'=>pelham_uc('Facilities on this route: ','Instalaciones en esta ruta: ').$g.$sep.$m.$sep.$o.'.',
+  'freight-consolidation'=>pelham_uc('LTL facilities: ','Instalaciones LTL: ').$g.pelham_uc(' (origin) · ',' (origen) · ').$m.pelham_uc(' (all three levels) · ',' (los tres niveles) · ').$o.pelham_uc(' (Regular and Economy). Transit by city: ',' (Regular y Economy). Plazos por ciudad: ').$tt.'.',
+  'dedicated-transport'=>pelham_uc('Compare with ','Compárelo con ').$ltl.pelham_uc(' and see ',' y vea ').$tt.'.',
+  'transloading'=>pelham_uc('After handling, the freight moves by ','Después del manejo, la carga viaja por ').$ltl.pelham_uc(' or ',' o ').$ftl.'.',
  ];
  return isset($map[$route])?'<p class="pelham-facility-links">'.$map[$route].'</p>':'';
 }
