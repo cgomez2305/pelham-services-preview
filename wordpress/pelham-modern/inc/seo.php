@@ -65,6 +65,9 @@ function pelham_description_overrides(){
   'pallet-shipping-cost-california-to-florida'=>'Pelham bills 1–7 pallet LTL on actual or dimensional weight, whichever is greater. See the formula, a 48×40×60 in example and 3-, 7- and 10-day options.',
   'cuanto-cuesta-enviar-un-pallet-de-california-a-florida'=>'Pelham cobra el LTL de 1 a 7 pallets por peso real o volumétrico, el mayor. Vea la fórmula, un ejemplo de 48×40×60 pulg. y opciones de 3, 7 y 10 días.',
   'how-a-freight-fuel-surcharge-works'=>'A fuel surcharge (FSC) adjusts a freight rate for diesel prices. See how carriers calculate it, as a percentage or per mile, and what to check in your quote.',
+  // 1.27.3: the stored descriptions of the English legal pages started with «Draft notice…».
+  'cookie-policy'=>'How the Pelham Services website uses necessary cookies and browser storage, and how you can control them.',
+  'privacy-notice'=>'How Pelham Services handles the information you send through its website forms, and how to contact us about it.',
  ];
 }
 function pelham_seo_description($post) {

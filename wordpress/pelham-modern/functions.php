@@ -108,3 +108,8 @@ add_filter('template_include',function($template){
  if(is_page()&&!is_page('contact')&&function_exists('pelham_is_page')&&pelham_is_page('contact')){$contact=locate_template('page-contact.php');if($contact)return $contact;}
  return $template;
 },20);
+// CLS (1.27.3): on mobile the menu is hidden by `.has-js #site-navigation`, and site.js (in the footer) adds
+// `has-js`. When the browser painted before site.js ran, the header showed the open menu (~800 px) and then
+// collapsed to 63 px, pushing the page up: CLS 0.826 in PageSpeed on every page. Adding the class as the body
+// opens, before the header is parsed, gives the first paint its final layout. site.js still adds it (harmless).
+add_action('wp_body_open',function(){echo '<script>document.body.classList.add("has-js")</script>'."\n";},0);

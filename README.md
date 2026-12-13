@@ -1,11 +1,12 @@
-# Pelham Services · WordPress · tema 1.27.2 / contenido 1.22.6 / Applications 1.7.5
+# Pelham Services · WordPress · tema 1.27.3 / contenido 1.22.7 / Applications 1.7.5
 
 Sistema de diseño común para todas las páginas. Tema PHP/CSS/JavaScript y plugin de contenidos editables en `wordpress/`. No requiere React ni compilación en el hosting.
 
 - [Registro digital: Pelham Applications 1.7.5](dist/pelham-applications-1.7.5.zip) · **[Terms and Conditions leídos e inicialados (1.7)](docs/RELEASE-APPLICATIONS-1.7.md)** · **[Documentos con diseño profesional y reclamación sin bloqueos (1.6)](docs/RELEASE-APPLICATIONS-1.6.md)** · **[Firmas simplificadas y PDF antes de firmar (1.5)](docs/RELEASE-APPLICATIONS-1.5.md)** · **[Solicitud de cuenta única y enlace de prueba](docs/RELEASE-APPLICATIONS-1.3.md)** · [Vuelta desde 4 formularios separados (1.7.0)](docs/RELEASE-APPLICATIONS-1.4.md) · [Instalación y cobertura de los cuatro PDF](docs/RELEASE-APPLICATIONS-1.0.md)
 - [Refuerzo de seguridad y requisitos pendientes](docs/SECURITY-HARDENING-1.0.3.md)
-- [Tema 1.27.2](dist/pelham-modern-1.27.2.zip)
-- [Plugin de contenidos 1.22.6](dist/pelham-content-1.22.6.zip)
+- [Tema 1.27.3](dist/pelham-modern-1.27.3.zip)
+- [Plugin de contenidos 1.22.7](dist/pelham-content-1.22.7.zip)
+- **[CLS móvil 0,826 corregido y revisión del diagnóstico del 13/12 (1.27.3 / 1.22.7)](docs/RELEASE-1.27.3-CLS.md)**
 - **[Guía de tiempos de tránsito, enlazado a FTL/cross-docking y hoja de ruta de keywords 1.22.6](docs/SEO-ROADMAP-KEYWORDS-2026-12.md)**
 - **[Texto único por URL y enlazado interno 1.22.5](docs/SEO-UNIQUE-CONTENT-LINKS-2026-12.md)**
 - **[Plan de enlaces y citas (directorios, asociaciones y medios)](docs/BACKLINKS-PLAN-2026-12.md)** · [seguimiento CSV](docs/backlinks-2026-12/prospectos.csv)

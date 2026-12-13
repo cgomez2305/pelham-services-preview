@@ -26,7 +26,8 @@ function pelham_lang(){
  if(is_admin()||wp_doing_ajax())return sanitize_key(wp_unslash($_REQUEST['pelham_lang']??''))==='es'?'es':'en';
  return pelham_request_lang();
 }}
-function pelham_locale_tag(){return pelham_lang()==='es'?'es-US':get_bloginfo('language');}
+// og:locale and schema inLanguage: en-US like hreflang (the site language setting returns a bare "en").
+function pelham_locale_tag(){if(pelham_lang()==='es')return 'es-US';$lang=get_bloginfo('language');return in_array($lang,['en',''],true)?'en-US':$lang;}
 function pelham_post_lang($post){$post=get_post($post);return $post&&get_post_meta($post->ID,'pelham_lang',true)==='es'?'es':'en';}
 /** The published version of $post in $lang, or null. */
 function pelham_translation($post,$lang){
