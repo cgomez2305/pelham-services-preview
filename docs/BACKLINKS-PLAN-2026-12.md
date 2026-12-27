@@ -2,6 +2,8 @@
 
 Fecha: 7 de diciembre de 2026. Seguimiento: [backlinks-2026-12/prospectos.csv](backlinks-2026-12/prospectos.csv), con prioridad, coste, tipo de enlace, sede, requisito y estado.
 
+**Ejecución (27/12/2026):** datos y reglas de cada alta en [backlinks-2026-12/KIT-ALTAS.md](backlinks-2026-12/KIT-ALTAS.md); prompt para la sesión local con navegador en [backlinks-2026-12/PROMPT-SESION-LOCAL.md](backlinks-2026-12/PROMPT-SESION-LOCAL.md).
+
 ## 1. Punto de partida
 
 - **pelhamservices.com:** 333 dominios enlazantes, pero con puntuación de spam 41/100. Son blogs, blogspot, comentarios y spam de un subdominio antiguo (ver [SEO-GSC-Y-BACKLINKS-2026-11.md](SEO-GSC-Y-BACKLINKS-2026-11.md)). **No hay ningún enlace del sector logístico ni de una fuente local de confianza.**
