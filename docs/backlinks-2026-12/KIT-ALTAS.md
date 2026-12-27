@@ -77,7 +77,7 @@ LTL freight · Full truckload (FTL) · Pallet shipping · Los Angeles to Florida
 
 ## 6. Reglas de seguridad para cada alta
 
-1. **Cuenta:** siempre con un correo del cliente (idealmente `marketing@` o `info@pelhamservicesca.com`), nunca con un correo personal ni de la agencia. Contraseña en el gestor de contraseñas del cliente y 2FA si el sitio lo ofrece.
+1. **Cuenta:** todas las fichas se crean con **info@pelhamservicesca.com** (decisión del 27/12/2026), nunca con un correo personal ni de la agencia. Contraseña en el gestor de contraseñas del cliente y 2FA si el sitio lo ofrece.
 2. **Buscar antes de crear.** Si ya existe un perfil, se **reclama**; nunca se crea un duplicado.
 3. **Nada de pago.** Se rechazan todas las mejoras, pruebas gratuitas que piden tarjeta y «paquetes de visibilidad». Si un paso exige tarjeta, se para.
 4. **Verificaciones:** las llamadas, SMS, postales o correos de verificación los atiende el cliente. Si el sitio llama al 323-201-4995, avisar antes a la oficina.
